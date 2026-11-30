@@ -5,3 +5,5 @@ node_modules/
 hf/umrah-explainer/snaps/
 *.wav
 hf/umrah-explainer/renders/
+*.webm
+hf/alpha-test/

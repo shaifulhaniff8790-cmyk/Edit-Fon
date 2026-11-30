@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
+    <script src="assets/scenes.js"></script>
     <style>
       :root {
         --ink: #14213d;
@@ -18,7 +19,12 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       body { font-family: "Inter", sans-serif; color: var(--ink); }
 
-      #cam { position: absolute; inset: 0; transform-origin: 50% 30%; overflow: hidden; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 31.25%; overflow: hidden; }
+      .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+      #bgTawaf { transform-origin: 50% 14%; }
+      #bgNabawi { transform-origin: 80% 22%; }
+      #cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+      .badge { right: 70px; top: 196px; background: #fbfaf7; border-radius: 10px; padding: 10px 16px; font: 700 28px/1.15 "DejaVu Sans Mono", monospace; letter-spacing: 3px; color: #141414; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
       #a-roll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
       #gfx { position: absolute; inset: 0; pointer-events: none; }
@@ -26,7 +32,7 @@
 
       /* ---------- numbered point label (top zone, above head) ---------- */
       .chip {
-        left: 140px; top: 290px; max-width: 760px; display: flex; align-items: center; gap: 18px;
+        left: 140px; top: 284px; max-width: 760px; display: flex; align-items: center; gap: 18px;
         background: var(--card); border-radius: 26px; padding: 14px 32px 14px 14px;
         box-shadow: 0 10px 30px rgba(0,0,0,.25);
       }
@@ -115,11 +121,16 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="101.5" data-width="1080" data-height="1920">
       <div id="cam">
         <video id="a-roll" src="footage_copy.mp4" playsinline data-start="0" data-duration="101.5" data-track-index="0" data-has-audio="true"></video>
+        <canvas id="bgTawaf" class="bg" width="1080" height="1920"></canvas>
+        <canvas id="bgNabawi" class="bg" width="1080" height="1920"></canvas>
+        <video id="cut" src="assets/presenter_cut.webm" muted playsinline data-start="0" data-duration="101.5" data-track-index="2"></video>
       </div>
 
       <audio id="sfx" src="assets/sfx_mix.wav" data-start="0" data-duration="101.5" data-volume="0.8"></audio>
 
       <div id="gfx" class="clip" data-start="0" data-duration="101.5" data-track-index="1">
+
+        <div class="g badge" id="badge" data-layout-allow-safe-zone>SHAIFUL<br>HANIF ♡</div>
 
         <!-- 0:05–0:09 count 1·2·3 -->
         <div class="g dots" id="dots">
@@ -238,12 +249,45 @@
       const show = (sel, t, from = { y: 30 }) => { tl.set(sel, { opacity: 0, ...from }, 0); tl.to(sel, IN, t); };
       const hide = (sel, t) => tl.to(sel, OUT, t);
 
-      // ---- punch-ins (hard cuts on the single shot) ----
+      // ---- illustrated backgrounds: canvases redrawn from timeline time ----
+      const S = window.__scenes;
+      const cvT = document.getElementById("bgTawaf"), cvN = document.getElementById("bgNabawi");
+      const clockT = { t: 0 }, clockN = { t: 0 };
+      S.drawTawaf(cvT, 0); S.drawNabawi(cvN, 0);
+      tl.fromTo(clockT, { t: 0 }, { t: 78, duration: 78, ease: "none", onUpdate: () => S.drawTawaf(cvT, clockT.t) }, 22.9);
+      tl.fromTo(clockN, { t: 0 }, { t: 27, duration: 27, ease: "none", onUpdate: () => S.drawNabawi(cvN, clockN.t) }, 56.2);
+
+      // studio -> TAWAF (point 01): zoom-through
+      tl.set("#cut", { opacity: 1 }, 23.2);
+      tl.fromTo("#bgTawaf", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out" }, 23.25);
+      tl.to("#bgTawaf", { scale: 1.08, duration: 32, ease: "none" }, 23.95);                 // slow push
+      // TAWAF -> NABAWI (point 02)
+      tl.to("#bgTawaf", { opacity: 0, scale: 1.35, duration: 0.6, ease: "power2.in" }, 56.2);
+      tl.fromTo("#bgNabawi", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out" }, 56.3);
+      tl.to("#bgNabawi", { scale: 1.08, duration: 25, ease: "none" }, 57.0);
+      // NABAWI -> TAWAF wide (invitation)
+      tl.to("#bgNabawi", { opacity: 0, scale: 1.35, duration: 0.6, ease: "power2.in" }, 82.7);
+      tl.fromTo("#bgTawaf", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "power2.out", immediateRender: false }, 82.8);
+      tl.to("#bgTawaf", { scale: 1.06, duration: 13.5, ease: "none" }, 83.5);
+      // back to the studio for the close
+      tl.to("#bgTawaf", { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 96.9);
+      tl.set("#cut", { opacity: 0 }, 97.7);
+      show("#badge", 23.6, { y: 0 }); hide("#badge", 96.9);
+
+      // ---- camera zooms (whole frame) ----
       tl.set("#cam", { scale: 1 }, 0);
-      tl.set("#cam", { scale: 1.1 }, 7.86);   // "tiga kali"
+      tl.set("#cam", { scale: 1.12 }, 7.86);  // "tiga kali"
       tl.set("#cam", { scale: 1 }, 9.2);
-      tl.set("#cam", { scale: 1.1 }, 82.86);  // "Jadi, siapa yang nak ikut saya"
-      tl.set("#cam", { scale: 1 }, 96.9);
+      tl.set("#cam", { scale: 1.1 }, 30.48);  // "Maksudnya apa?"
+      tl.set("#cam", { scale: 1 }, 31.56);
+      tl.to("#cam", { scale: 1.08, duration: 3.7, ease: "sine.inOut" }, 39.58);   // "Bagi kami..." push in
+      tl.to("#cam", { scale: 1.0, duration: 0.9, ease: "power2.out" }, 43.42);    // "Bukan sekadar..." pull out
+      tl.set("#cam", { scale: 1.1 }, 54.08);  // "faham"
+      tl.set("#cam", { scale: 1 }, 56.1);
+      tl.set("#cam", { scale: 1.1 }, 74.64);  // "Barulah menarik, betul tak?"
+      tl.set("#cam", { scale: 1 }, 76.7);
+      tl.to("#cam", { scale: 1.1, duration: 13.6, ease: "sine.inOut" }, 82.86);  // invitation: slow push in
+      tl.to("#cam", { scale: 1.0, duration: 1.6, ease: "power2.inOut" }, 96.9);   // close: pull out
 
       // ---- 0:05 count, synced to the visible fingers ----
       [["#d1", 5.5], ["#d2", 6.68], ["#d3", 7.86]].forEach(([s, t]) => {

@@ -65,7 +65,7 @@ EVENTS = [
     (5.5, pop(700, 500), .5), (6.68, pop(820, 600), .5), (7.86, pop(980, 720), .55),   # dots 1-2-3
     (11.45, W(), .35),                                   # lower third
     (20.85, W(), .35),                                   # "Apa yang menarik?"
-    (23.27, W(), .35),                                   # point 01 label
+    (23.05, whoosh(0.75), .6),                           # studio -> tawaf zoom-through (+ point 01 label)
     (27.09, W(), .3),                                    # timeline card
     (34.58, pop(760, 560), .45), (36.3, pop(860, 640), .45), (38.36, ding(1320), .4),
     (43.27, W(), .3),                                    # contrast card
@@ -74,7 +74,7 @@ EVENTS = [
     (49.4, W(), .25),                                    # staircase card
     (49.68, pop(600, 450), .45), (50.70, pop(720, 540), .45), (51.68, pop(860, 650), .45),
     (54.08, ding(1760), .4),                             # "Faham"
-    (56.21, W(), .35),                                   # point 02 label
+    (56.0, whoosh(0.75), .6),                            # tawaf -> Nabawi zoom-through (+ point 02 label)
     (58.95, W(), .3),                                    # bridge card
     (61.52, tick(), .5), (64.04, tick(), .5), (64.92, tick(), .5),
     (71.9, sweep(), .45),                                # bridge drawn on "kaitkan"
@@ -83,7 +83,9 @@ EVENTS = [
     (79.30, pop(880, 660), .4), (79.76, thud(0.2), .3),
     (80.48, pop(960, 720), .4), (80.94, thud(0.2), .3),
     (82.0, whoosh(0.5), .35),                            # "bawa balik"
-    (83.43, W(), .35),                                   # CTA card
+    (82.5, whoosh(0.75), .6),                            # Nabawi -> tawaf wide
+    (83.43, W(), .3),                                    # CTA card
+    (96.7, whoosh(0.8, rise=False), .45),                # back to studio
     (85.66, tick(), .5), (88.58, tick(), .5), (92.06, tick(), .5), (95.80, ding(1320, 0.8), .3),
 ]
 

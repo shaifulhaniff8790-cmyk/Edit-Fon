@@ -4,3 +4,4 @@ node_modules/
 .hyperframes/
 hf/umrah-explainer/snaps/
 *.wav
+hf/umrah-explainer/renders/

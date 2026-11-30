@@ -26,23 +26,23 @@
 
       /* ---------- numbered point label (top zone, above head) ---------- */
       .chip {
-        left: 150px; top: 292px; max-width: 620px; display: flex; align-items: center; gap: 18px;
-        background: var(--card); border-radius: 26px; padding: 12px 28px 12px 12px;
+        left: 140px; top: 290px; max-width: 760px; display: flex; align-items: center; gap: 18px;
+        background: var(--card); border-radius: 26px; padding: 14px 32px 14px 14px;
         box-shadow: 0 10px 30px rgba(0,0,0,.25);
       }
       .chip .num {
-        width: 64px; height: 64px; border-radius: 18px; background: var(--ink); color: var(--gold);
-        font: 800 34px/64px "Inter"; text-align: center;
+        width: 84px; height: 84px; border-radius: 22px; background: var(--ink); color: var(--gold);
+        font: 800 44px/84px "Inter"; text-align: center;
       }
-      .chip .t { font: 800 38px/1.05 "Inter"; letter-spacing: -0.5px; }
-      .chip .s { font: 600 28px/1.2 "Inter"; color: var(--muted); margin-top: 4px; }
+      .chip .t { font: 800 48px/1.05 "Inter"; letter-spacing: -0.5px; }
+      .chip .s { font: 600 31px/1.2 "Inter"; color: var(--muted); margin-top: 4px; }
 
       /* ---------- lower card for diagrams ---------- */
       .card {
-        left: 120px; top: 985px; width: 760px; height: 380px; background: var(--card);
+        left: 120px; top: 985px; width: 760px; height: 410px; background: var(--card);
         border-radius: 36px; box-shadow: 0 18px 50px rgba(0,0,0,.35); overflow: hidden;
       }
-      .card h3 { position: absolute; left: 32px; top: 26px; font: 800 34px/1 "Inter"; letter-spacing: -0.3px; }
+      .card h3 { position: absolute; left: 32px; top: 26px; font: 800 40px/1 "Inter"; letter-spacing: -0.3px; }
       .card .sub { position: absolute; left: 44px; top: 82px; font: 600 26px/1.2 "Inter"; color: var(--muted); }
 
       /* figures */
@@ -65,49 +65,50 @@
       .dot3x { left: 0; width: 1080px; top: 310px; text-align: center; font: 800 46px/1 "Inter"; color: var(--card); text-shadow: 0 4px 16px rgba(0,0,0,.5); }
 
       /* ---------- lower third ---------- */
-      .l3 { left: 150px; top: 1010px; width: 620px; }
-      .l3 .bar { background: var(--ink); color: #fff; border-radius: 24px 24px 0 0; padding: 20px 30px 14px; font: 800 40px/1.05 "Inter"; }
+      .l3 { left: 140px; top: 1010px; width: 740px; }
+      .l3 .bar { white-space: nowrap; }
+      .l3 .bar { background: var(--ink); color: #fff; border-radius: 24px 24px 0 0; padding: 20px 30px 14px; font: 800 46px/1.05 "Inter"; }
       .l3 .bar span { color: var(--gold); }
-      .l3 .row { background: var(--card); border-radius: 0 0 24px 24px; padding: 16px 30px; display: flex; gap: 26px; font: 700 30px/1.2 "Inter"; }
+      .l3 .row { background: var(--card); border-radius: 0 0 24px 24px; padding: 16px 30px; display: flex; gap: 26px; font: 700 34px/1.2 "Inter"; }
       .l3 .row div { opacity: 0; }
       .l3 .row .k { color: var(--muted); font-weight: 600; }
 
       /* ---------- question card ---------- */
-      .q { left: 150px; top: 292px; background: var(--gold); color: var(--ink); border-radius: 26px; padding: 20px 32px; font: 800 46px/1 "Inter"; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+      .q { left: 150px; top: 292px; background: var(--gold); color: var(--ink); border-radius: 26px; padding: 22px 36px; font: 800 54px/1 "Inter"; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
       /* ---------- timeline ---------- */
-      .tl-line { position: absolute; left: 70px; top: 245px; width: 500px; height: 10px; border-radius: 5px; background: #e6dccb; }
-      .tl-fill { position: absolute; left: 70px; top: 245px; width: 0; height: 10px; border-radius: 5px; background: var(--gold); }
-      .mk { position: absolute; top: 215px; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: #fff; border: 6px solid #e6dccb; font: 800 30px/58px "Inter"; text-align: center; color: #6f6553; }
+      .tl-line { position: absolute; left: 70px; top: 262px; width: 500px; height: 10px; border-radius: 5px; background: #e6dccb; }
+      .tl-fill { position: absolute; left: 70px; top: 262px; width: 0; height: 10px; border-radius: 5px; background: var(--gold); }
+      .mk { position: absolute; top: 227px; width: 80px; height: 80px; margin-left: -40px; border-radius: 50%; background: #fff; border: 6px solid #e6dccb; font: 800 36px/68px "Inter"; text-align: center; color: #6f6553; }
       .mk.on { border-color: var(--gold); background: var(--gold); color: var(--ink); }
-      .mk-l { position: absolute; top: 300px; width: 140px; margin-left: -70px; text-align: center; font: 700 28px/1.1 "Inter"; color: var(--muted); }
-      .pair { position: absolute; left: 10px; top: 86px; width: 130px; height: 140px; }
+      .mk-l { position: absolute; top: 322px; width: 140px; margin-left: -70px; text-align: center; font: 700 32px/1.1 "Inter"; color: var(--muted); }
+      .pair { position: absolute; left: 10px; top: 100px; width: 130px; height: 140px; }
 
       /* ---------- contrast panels ---------- */
-      .pan { position: absolute; top: 30px; width: 340px; height: 320px; border-radius: 26px; background: #f3ecdf; }
-      .pan .lbl { position: absolute; left: 10px; right: 10px; bottom: 22px; text-align: center; font: 700 28px/1.15 "Inter"; }
+      .pan { position: absolute; top: 30px; width: 340px; height: 350px; border-radius: 26px; background: #f3ecdf; }
+      .pan .lbl { position: absolute; left: 10px; right: 10px; bottom: 22px; text-align: center; font: 800 33px/1.15 "Inter"; }
       .mark { position: absolute; top: 18px; right: 22px; width: 70px; height: 70px; border-radius: 50%; color: #fff; font: 800 44px/70px "Inter"; text-align: center; opacity: 0; }
 
       /* ---------- staircase ---------- */
-      .step { position: absolute; bottom: 0; width: 166px; background: var(--ink); color: #fff; border-radius: 18px 18px 0 0; font: 800 28px/1 "Inter"; text-align: center; padding-top: 20px; transform-origin: 50% 100%; }
-      .peak { position: absolute; width: 190px; height: 84px; border-radius: 22px; background: var(--gold); color: var(--ink); font: 800 38px/84px "Inter"; text-align: center; }
+      .step { position: absolute; bottom: 0; width: 178px; background: var(--ink); color: #fff; border-radius: 18px 18px 0 0; font: 800 32px/1 "Inter"; text-align: center; padding-top: 22px; transform-origin: 50% 100%; }
+      .peak { position: absolute; width: 170px; height: 92px; border-radius: 22px; background: var(--gold); color: var(--ink); font: 800 44px/92px "Inter"; text-align: center; }
 
       /* ---------- bridge ---------- */
-      .box { position: absolute; top: 24px; width: 300px; height: 332px; border-radius: 26px; padding: 22px 20px; }
-      .box .bt { font: 800 32px/1 "Inter"; margin-bottom: 16px; }
-      .box .it { font: 700 28px/1.2 "Inter"; padding: 12px 14px; margin-bottom: 12px; border-radius: 14px; background: #fff; opacity: 0; }
+      .box { position: absolute; top: 24px; width: 300px; height: 362px; border-radius: 26px; padding: 22px 20px; }
+      .box .bt { font: 800 38px/1 "Inter"; margin-bottom: 16px; }
+      .box .it { font: 800 31px/1.2 "Inter"; padding: 12px 14px; margin-bottom: 12px; border-radius: 14px; background: #fff; opacity: 0; }
       .box.past { left: 24px; background: #efe6d3; }
       .box.now { right: 24px; background: #e2efe8; }
-      .box.now .big { font: 800 40px/1.15 "Inter"; margin-top: 50px; color: var(--ink); opacity: 0; }
+      .box.now .big { font: 800 50px/1.1 "Inter"; margin-top: 50px; color: var(--ink); opacity: 0; }
 
       /* ---------- bag ---------- */
-      .item { position: absolute; top: 84px; width: 220px; height: 72px; border-radius: 20px; background: var(--ink); color: #fff; font: 800 30px/72px "Inter"; text-align: center; opacity: 0; }
+      .item { position: absolute; top: 90px; width: 226px; height: 80px; border-radius: 20px; background: var(--ink); color: #fff; font: 800 36px/80px "Inter"; text-align: center; opacity: 0; }
 
       /* ---------- CTA info card ---------- */
       .cta { left: 120px; top: 985px; width: 760px; background: var(--card); border-radius: 36px; padding: 28px 32px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
-      .cta .ht { font: 800 40px/1.05 "Inter"; margin-bottom: 14px; }
-      .cta .ln { display: flex; align-items: center; gap: 22px; font: 700 31px/1.15 "Inter"; padding: 10px 0; border-top: 2px solid #eee3cf; opacity: 0; }
-      .cta .ic { width: 50px; height: 50px; border-radius: 14px; background: var(--ink); color: var(--gold); font: 800 26px/50px "Inter"; text-align: center; flex: none; }
+      .cta .ht { font: 800 46px/1.05 "Inter"; margin-bottom: 12px; }
+      .cta .ln { display: flex; align-items: center; gap: 22px; font: 800 34px/1.15 "Inter"; padding: 10px 0; border-top: 2px solid #eee3cf; opacity: 0; }
+      .cta .ic { width: 56px; height: 56px; border-radius: 14px; background: var(--ink); color: var(--gold); font: 800 28px/56px "Inter"; text-align: center; flex: none; }
     </style>
   </head>
   <body>
@@ -115,6 +116,8 @@
       <div id="cam">
         <video id="a-roll" src="footage_copy.mp4" playsinline data-start="0" data-duration="101.5" data-track-index="0" data-has-audio="true"></video>
       </div>
+
+      <audio id="sfx" src="assets/sfx_mix.wav" data-start="0" data-duration="101.5" data-volume="0.8"></audio>
 
       <div id="gfx" class="clip" data-start="0" data-duration="101.5" data-track-index="1">
 
@@ -170,10 +173,10 @@
         <!-- 0:49–0:56 staircase -->
         <div class="g card" data-layout-allow-safe-zone id="cST">
           <h3>Supaya jemaah lebih faham</h3>
-          <div class="step" id="s1" style="left:24px;height:90px;bottom:28px">Bimbing</div>
-          <div class="step" id="s2" style="left:200px;height:150px;bottom:28px">Tunjuk</div>
-          <div class="step" id="s3" style="left:376px;height:210px;bottom:28px">Terangkan</div>
-          <div class="peak" id="s4" style="left:552px;top:96px;opacity:0">Faham</div>
+          <div class="step" id="s1" style="left:20px;height:100px;bottom:28px">Bimbing</div>
+          <div class="step" id="s2" style="left:206px;height:165px;bottom:28px">Tunjuk</div>
+          <div class="step" id="s3" style="left:392px;height:230px;bottom:28px">Terangkan</div>
+          <div class="peak" id="s4" style="left:576px;top:92px;opacity:0">Faham</div>
         </div>
 
         <!-- Point 2 label -->
@@ -185,7 +188,7 @@
             <div class="it" id="i1">Rasulullah ﷺ</div><div class="it" id="i2">Para sahabat</div><div class="it" id="i3">Peristiwa penting</div>
           </div>
           <svg style="position:absolute;left:0;top:0" width="760" height="380">
-            <path id="bridge" d="M318 250 C 345 130, 415 130, 442 250" fill="none" stroke="#d9a441" stroke-width="14" stroke-linecap="round" />
+            <path id="bridge" d="M318 270 C 345 140, 415 140, 442 270" fill="none" stroke="#d9a441" stroke-width="14" stroke-linecap="round" />
           </svg>
           <div class="box now"><div class="bt">Hari ini</div><div class="big" id="nowT">Hidup kita</div></div>
         </div>
@@ -193,10 +196,10 @@
         <!-- 1:16–1:22 bag -->
         <div class="g card" data-layout-allow-safe-zone id="cBG">
           <h3>Bawa balik dari Tanah Suci</h3>
-          <div class="item" id="b1" style="left:30px">Ibadah</div>
+          <div class="item" id="b1" style="left:24px">Ibadah</div>
           <div class="item" id="b2" style="left:270px">Ilmu</div>
-          <div class="item" id="b3" style="left:510px">Pengajaran</div>
-          <svg id="bag" style="position:absolute;left:290px;top:170px" width="180" height="190" viewBox="0 0 300 250">
+          <div class="item" id="b3" style="left:510px;font-size:32px">Pengajaran</div>
+          <svg id="bag" style="position:absolute;left:280px;top:190px" width="200" height="200" viewBox="0 0 300 250">
             <path id="bagHandle" d="M95 70 C 95 20, 205 20, 205 70" fill="none" stroke="#b07d1f" stroke-width="16" stroke-linecap="round"/>
             <rect x="30" y="70" width="240" height="170" rx="30" fill="#d9a441"/>
             <rect id="bagFlap" x="30" y="70" width="240" height="44" rx="20" fill="#b07d1f"/>
@@ -217,7 +220,7 @@
     <script>
       // ---- Text heard in the recording that still needs the creator's confirmation ----
       const COPY = {
-        agency: "Dia Travel",              // ejaan perlu disahkan
+        agency: "Dhia Travel",             // disahkan oleh pencipta
         date: "4 Januari 2027",            // 1:25 kedengaran "4.15 Januari"; perlu disahkan
         pkg: "Pakej Super Jimat · 10 Hari 8 Malam",
         flight: "AirAsia",                 // perlu disahkan
@@ -313,7 +316,7 @@
       [["#b1", 77.74], ["#b2", 79.30], ["#b3", 80.48]].forEach(([s, t], i) => {
         tl.set(s, { y: -30 }, 0);
         tl.to(s, { opacity: 1, y: 0, duration: 0.25 }, t);
-        tl.to(s, { y: 150, x: 270 - [30, 270, 510][i], scale: 0.5, opacity: 0, duration: 0.45, ease: "power2.in" }, t + 0.45);
+        tl.to(s, { y: 160, x: 267 - [24, 267, 510][i], scale: 0.5, opacity: 0, duration: 0.45, ease: "power2.in" }, t + 0.45);
       });
       tl.set("#bag", { y: 0 }, 0);
       tl.to("#bag", { y: -40, duration: 0.4, ease: "power2.out" }, 82.0);                    // "bawa balik"

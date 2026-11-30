@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #14213d;
+        --card: #fffaf0;
+        --gold: #d9a441;
+        --gold-deep: #b07d1f;
+        --muted: #6b7280;
+        --ok: #2e9e6a;
+        --no: #c2413b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Inter", sans-serif; color: var(--ink); }
+
+      #cam { position: absolute; inset: 0; transform-origin: 50% 30%; overflow: hidden; }
+      #a-roll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      #gfx { position: absolute; inset: 0; pointer-events: none; }
+      .g { position: absolute; opacity: 0; }
+
+      /* ---------- numbered point label (top zone, above head) ---------- */
+      .chip {
+        left: 150px; top: 292px; max-width: 620px; display: flex; align-items: center; gap: 18px;
+        background: var(--card); border-radius: 26px; padding: 12px 28px 12px 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      }
+      .chip .num {
+        width: 64px; height: 64px; border-radius: 18px; background: var(--ink); color: var(--gold);
+        font: 800 34px/64px "Inter"; text-align: center;
+      }
+      .chip .t { font: 800 38px/1.05 "Inter"; letter-spacing: -0.5px; }
+      .chip .s { font: 600 28px/1.2 "Inter"; color: var(--muted); margin-top: 4px; }
+
+      /* ---------- lower card for diagrams ---------- */
+      .card {
+        left: 120px; top: 985px; width: 760px; height: 380px; background: var(--card);
+        border-radius: 36px; box-shadow: 0 18px 50px rgba(0,0,0,.35); overflow: hidden;
+      }
+      .card h3 { position: absolute; left: 32px; top: 26px; font: 800 34px/1 "Inter"; letter-spacing: -0.3px; }
+      .card .sub { position: absolute; left: 44px; top: 82px; font: 600 26px/1.2 "Inter"; color: var(--muted); }
+
+      /* figures */
+      .fig { position: absolute; width: 56px; height: 120px; }
+      .fig .h { position: absolute; left: 10px; top: 0; width: 36px; height: 36px; border-radius: 50%; background: #e9c9a8; }
+      .fig .cap { position: absolute; left: 10px; top: -6px; width: 36px; height: 16px; border-radius: 18px 18px 4px 4px; background: #fff; border: 2px solid #ddd; }
+      .fig .b { position: absolute; left: 0; top: 40px; width: 56px; height: 74px; border-radius: 26px 26px 10px 10px; }
+      .fig.m .b { background: var(--ink); }
+      .fig.j .b { background: #f2f2f2; border: 3px solid #cfcfcf; }
+      .fig .tag { position: absolute; top: 124px; left: 50%; transform: translateX(-50%); font: 700 28px/1 "Inter"; color: var(--muted); white-space: nowrap; }
+
+      /* ---------- count dots ---------- */
+      .dots { left: 0; width: 1080px; top: 292px; display: flex; justify-content: center; gap: 30px; opacity: 1; }
+      .dot {
+        width: 100px; height: 100px; border-radius: 50%; background: rgba(255,250,240,.35);
+        border: 5px solid rgba(255,250,240,.7); font: 800 52px/90px "Inter"; text-align: center;
+        color: rgba(20,33,61,.35); opacity: 0;
+      }
+      .dot.on { background: var(--card); color: var(--ink); }
+      .dot3x { left: 0; width: 1080px; top: 310px; text-align: center; font: 800 46px/1 "Inter"; color: var(--card); text-shadow: 0 4px 16px rgba(0,0,0,.5); }
+
+      /* ---------- lower third ---------- */
+      .l3 { left: 150px; top: 1010px; width: 620px; }
+      .l3 .bar { background: var(--ink); color: #fff; border-radius: 24px 24px 0 0; padding: 20px 30px 14px; font: 800 40px/1.05 "Inter"; }
+      .l3 .bar span { color: var(--gold); }
+      .l3 .row { background: var(--card); border-radius: 0 0 24px 24px; padding: 16px 30px; display: flex; gap: 26px; font: 700 30px/1.2 "Inter"; }
+      .l3 .row div { opacity: 0; }
+      .l3 .row .k { color: var(--muted); font-weight: 600; }
+
+      /* ---------- question card ---------- */
+      .q { left: 150px; top: 292px; background: var(--gold); color: var(--ink); border-radius: 26px; padding: 20px 32px; font: 800 46px/1 "Inter"; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+      /* ---------- timeline ---------- */
+      .tl-line { position: absolute; left: 70px; top: 245px; width: 500px; height: 10px; border-radius: 5px; background: #e6dccb; }
+      .tl-fill { position: absolute; left: 70px; top: 245px; width: 0; height: 10px; border-radius: 5px; background: var(--gold); }
+      .mk { position: absolute; top: 215px; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: #fff; border: 6px solid #e6dccb; font: 800 30px/58px "Inter"; text-align: center; color: #6f6553; }
+      .mk.on { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+      .mk-l { position: absolute; top: 300px; width: 140px; margin-left: -70px; text-align: center; font: 700 28px/1.1 "Inter"; color: var(--muted); }
+      .pair { position: absolute; left: 10px; top: 86px; width: 130px; height: 140px; }
+
+      /* ---------- contrast panels ---------- */
+      .pan { position: absolute; top: 30px; width: 340px; height: 320px; border-radius: 26px; background: #f3ecdf; }
+      .pan .lbl { position: absolute; left: 10px; right: 10px; bottom: 22px; text-align: center; font: 700 28px/1.15 "Inter"; }
+      .mark { position: absolute; top: 18px; right: 22px; width: 70px; height: 70px; border-radius: 50%; color: #fff; font: 800 44px/70px "Inter"; text-align: center; opacity: 0; }
+
+      /* ---------- staircase ---------- */
+      .step { position: absolute; bottom: 0; width: 166px; background: var(--ink); color: #fff; border-radius: 18px 18px 0 0; font: 800 28px/1 "Inter"; text-align: center; padding-top: 20px; transform-origin: 50% 100%; }
+      .peak { position: absolute; width: 190px; height: 84px; border-radius: 22px; background: var(--gold); color: var(--ink); font: 800 38px/84px "Inter"; text-align: center; }
+
+      /* ---------- bridge ---------- */
+      .box { position: absolute; top: 24px; width: 300px; height: 332px; border-radius: 26px; padding: 22px 20px; }
+      .box .bt { font: 800 32px/1 "Inter"; margin-bottom: 16px; }
+      .box .it { font: 700 28px/1.2 "Inter"; padding: 12px 14px; margin-bottom: 12px; border-radius: 14px; background: #fff; opacity: 0; }
+      .box.past { left: 24px; background: #efe6d3; }
+      .box.now { right: 24px; background: #e2efe8; }
+      .box.now .big { font: 800 40px/1.15 "Inter"; margin-top: 50px; color: var(--ink); opacity: 0; }
+
+      /* ---------- bag ---------- */
+      .item { position: absolute; top: 84px; width: 220px; height: 72px; border-radius: 20px; background: var(--ink); color: #fff; font: 800 30px/72px "Inter"; text-align: center; opacity: 0; }
+
+      /* ---------- CTA info card ---------- */
+      .cta { left: 120px; top: 985px; width: 760px; background: var(--card); border-radius: 36px; padding: 28px 32px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+      .cta .ht { font: 800 40px/1.05 "Inter"; margin-bottom: 14px; }
+      .cta .ln { display: flex; align-items: center; gap: 22px; font: 700 31px/1.15 "Inter"; padding: 10px 0; border-top: 2px solid #eee3cf; opacity: 0; }
+      .cta .ic { width: 50px; height: 50px; border-radius: 14px; background: var(--ink); color: var(--gold); font: 800 26px/50px "Inter"; text-align: center; flex: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="101.5" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="a-roll" src="footage_copy.mp4" playsinline data-start="0" data-duration="101.5" data-track-index="0" data-has-audio="true"></video>
+      </div>
+
+      <div id="gfx" class="clip" data-start="0" data-duration="101.5" data-track-index="1">
+
+        <!-- 0:05–0:09 count 1·2·3 -->
+        <div class="g dots" id="dots">
+          <div class="dot" id="d1">1</div><div class="dot" id="d2">2</div><div class="dot" id="d3">3</div>
+        </div>
+
+        <!-- 0:11–0:20 lower third -->
+        <div class="g l3" id="l3">
+          <div class="bar" id="l3bar">Umrah bersama <span id="l3agency"></span></div>
+          <div class="row"><div id="l3a"><span class="k">Mutawif</span> Shaiful</div><div id="l3b"><span class="k">Tarikh</span> <span id="l3date"></span></div></div>
+        </div>
+
+        <!-- 0:20–0:23 question -->
+        <div class="g q" id="q">Apa yang menarik?</div>
+
+        <!-- Point 1 label -->
+        <div class="g chip" id="chip1"><div class="num">01</div><div><div class="t">Bimbingan umrah 3 kali</div><div class="s">bersama mutawif</div></div></div>
+
+        <!-- 0:23–0:39 timeline card -->
+        <div class="g card" data-layout-allow-safe-zone id="cTL">
+          <h3>Sepanjang di Tanah Suci</h3>
+          <div class="tl-line"></div><div class="tl-fill" id="tlFill"></div>
+          <div class="mk" id="mk1" style="left:70px">1</div>
+          <div class="mk" id="mk2" style="left:320px">2</div>
+          <div class="mk" id="mk3" style="left:570px">3</div>
+          <div class="mk-l" style="left:70px">Umrah 1</div>
+          <div class="mk-l" style="left:320px">Umrah 2</div>
+          <div class="mk-l" style="left:570px">Umrah 3</div>
+          <div class="pair" id="pair">
+            <div class="fig m" style="left:0;top:0"><div class="h"></div><div class="cap"></div><div class="b"></div></div>
+            <div class="fig j" style="left:66px;top:0"><div class="h"></div><div class="b"></div></div>
+          </div>
+        </div>
+
+        <!-- 0:43–0:49 contrast -->
+        <div class="g card" data-layout-allow-safe-zone id="cVS">
+          <div class="pan" style="left:24px" id="panL">
+            <div class="fig m" id="vsM" style="left:110px;top:60px"><div class="h"></div><div class="cap"></div><div class="b"></div></div>
+            <div class="fig j" id="vsJ" style="left:180px;top:60px"><div class="h"></div><div class="b"></div></div>
+            <div class="lbl">Bawa, kemudian biarkan</div>
+            <div class="mark" id="xNo" style="background:var(--no)">✕</div>
+          </div>
+          <div class="pan" style="left:396px" id="panR">
+            <div class="fig m" style="left:110px;top:60px"><div class="h"></div><div class="cap"></div><div class="b"></div></div>
+            <div class="fig j" style="left:180px;top:60px"><div class="h"></div><div class="b"></div></div>
+            <div class="lbl">Dibimbing bersama</div>
+            <div class="mark" id="xOk" style="background:var(--ok)">✓</div>
+          </div>
+        </div>
+
+        <!-- 0:49–0:56 staircase -->
+        <div class="g card" data-layout-allow-safe-zone id="cST">
+          <h3>Supaya jemaah lebih faham</h3>
+          <div class="step" id="s1" style="left:24px;height:90px;bottom:28px">Bimbing</div>
+          <div class="step" id="s2" style="left:200px;height:150px;bottom:28px">Tunjuk</div>
+          <div class="step" id="s3" style="left:376px;height:210px;bottom:28px">Terangkan</div>
+          <div class="peak" id="s4" style="left:552px;top:96px;opacity:0">Faham</div>
+        </div>
+
+        <!-- Point 2 label -->
+        <div class="g chip" id="chip2"><div class="num">02</div><div><div class="t">Bab sirah</div><div class="s">dikaitkan dengan hidup kita</div></div></div>
+
+        <!-- 0:56–1:16 bridge -->
+        <div class="g card" data-layout-allow-safe-zone id="cBR">
+          <div class="box past"><div class="bt">Sejarah</div>
+            <div class="it" id="i1">Rasulullah ﷺ</div><div class="it" id="i2">Para sahabat</div><div class="it" id="i3">Peristiwa penting</div>
+          </div>
+          <svg style="position:absolute;left:0;top:0" width="760" height="380">
+            <path id="bridge" d="M318 250 C 345 130, 415 130, 442 250" fill="none" stroke="#d9a441" stroke-width="14" stroke-linecap="round" />
+          </svg>
+          <div class="box now"><div class="bt">Hari ini</div><div class="big" id="nowT">Hidup kita</div></div>
+        </div>
+
+        <!-- 1:16–1:22 bag -->
+        <div class="g card" data-layout-allow-safe-zone id="cBG">
+          <h3>Bawa balik dari Tanah Suci</h3>
+          <div class="item" id="b1" style="left:30px">Ibadah</div>
+          <div class="item" id="b2" style="left:270px">Ilmu</div>
+          <div class="item" id="b3" style="left:510px">Pengajaran</div>
+          <svg id="bag" style="position:absolute;left:290px;top:170px" width="180" height="190" viewBox="0 0 300 250">
+            <path id="bagHandle" d="M95 70 C 95 20, 205 20, 205 70" fill="none" stroke="#b07d1f" stroke-width="16" stroke-linecap="round"/>
+            <rect x="30" y="70" width="240" height="170" rx="30" fill="#d9a441"/>
+            <rect id="bagFlap" x="30" y="70" width="240" height="44" rx="20" fill="#b07d1f"/>
+          </svg>
+        </div>
+
+        <!-- 1:22–1:37 CTA info card (original spoken invitation) -->
+        <div class="g cta" id="cta" data-layout-allow-safe-zone>
+          <div class="ht">Jom ke Tanah Suci</div>
+          <div class="ln" id="c1"><div class="ic">📅</div><div id="ctaDate"></div></div>
+          <div class="ln" id="c2"><div class="ic">★</div><div id="ctaPkg"></div></div>
+          <div class="ln" id="c3"><div class="ic">✈</div><div id="ctaFlight"></div></div>
+          <div class="ln" id="c4"><div class="ic">◆</div><div id="ctaAgency"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---- Text heard in the recording that still needs the creator's confirmation ----
+      const COPY = {
+        agency: "Dia Travel",              // ejaan perlu disahkan
+        date: "4 Januari 2027",            // 1:25 kedengaran "4.15 Januari"; perlu disahkan
+        pkg: "Pakej Super Jimat · 10 Hari 8 Malam",
+        flight: "AirAsia",                 // perlu disahkan
+      };
+      document.getElementById("l3agency").textContent = COPY.agency;
+      document.getElementById("l3date").textContent = COPY.date;
+      document.getElementById("ctaDate").textContent = COPY.date;
+      document.getElementById("ctaPkg").textContent = COPY.pkg;
+      document.getElementById("ctaFlight").textContent = "Penerbangan " + COPY.flight;
+      document.getElementById("ctaAgency").textContent = "Bersama " + COPY.agency;
+
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" };
+      const OUT = { opacity: 0, duration: 0.25, ease: "power1.in" };
+      const show = (sel, t, from = { y: 30 }) => { tl.set(sel, { opacity: 0, ...from }, 0); tl.to(sel, IN, t); };
+      const hide = (sel, t) => tl.to(sel, OUT, t);
+
+      // ---- punch-ins (hard cuts on the single shot) ----
+      tl.set("#cam", { scale: 1 }, 0);
+      tl.set("#cam", { scale: 1.1 }, 7.86);   // "tiga kali"
+      tl.set("#cam", { scale: 1 }, 9.2);
+      tl.set("#cam", { scale: 1.1 }, 82.86);  // "Jadi, siapa yang nak ikut saya"
+      tl.set("#cam", { scale: 1 }, 96.9);
+
+      // ---- 0:05 count, synced to the visible fingers ----
+      [["#d1", 5.5], ["#d2", 6.68], ["#d3", 7.86]].forEach(([s, t]) => {
+        tl.set(s, { opacity: 0, scale: 0.6 }, 0);
+        tl.to(s, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+        tl.set(s, { className: "dot on" }, t);
+      });
+      hide("#dots", 9.3);
+
+      // ---- 0:11 lower third ----
+      show("#l3", 11.6, { x: -40, y: 0 });
+      tl.to("#l3a", { opacity: 1, duration: 0.3 }, 15.5);
+      tl.to("#l3b", { opacity: 1, duration: 0.3 }, 17.6);
+      hide("#l3", 19.95);
+
+      // ---- 0:20 question ----
+      show("#q", 21.0);
+      hide("#q", 23.1);
+
+      // ---- POINT 1 ----
+      show("#chip1", 23.42, { x: -40, y: 0 });
+      show("#cTL", 27.24);
+      tl.set(["#mk1", "#mk2", "#mk3"], { className: "mk" }, 0);
+      tl.set("#tlFill", { width: 0 }, 0);
+      tl.set("#pair", { x: 0 }, 0);
+      tl.set("#mk1", { className: "mk on" }, 34.58);           // "bimbing"
+      tl.to("#tlFill", { width: 250, duration: 1.2, ease: "power1.inOut" }, 35.1);
+      tl.to("#pair", { x: 250, duration: 1.2, ease: "power1.inOut" }, 35.1);
+      tl.set("#mk2", { className: "mk on" }, 36.3);
+      tl.to("#tlFill", { width: 500, duration: 1.2, ease: "power1.inOut" }, 37.0);
+      tl.to("#pair", { x: 500, duration: 1.2, ease: "power1.inOut" }, 37.0);
+      tl.set("#mk3", { className: "mk on" }, 38.36);           // "3 kali"
+      hide("#cTL", 43.2);
+
+      // ---- contrast: bring, then leave alone ✕ vs guided ✓ ----
+      show("#cVS", 43.42);
+      tl.set("#panR", { opacity: 0.25 }, 0);
+      tl.set(["#vsM", "#vsJ"], { x: -200, opacity: 0 }, 0);
+      tl.to(["#vsM", "#vsJ"], { x: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 44.36);
+      tl.to("#vsM", { x: -160, opacity: 0, duration: 0.6, ease: "power1.in" }, 46.74);   // "biarkan"
+      tl.to("#vsJ", { opacity: 0.4, duration: 0.5 }, 48.06);                              // "sendiri"
+      tl.to("#xNo", { opacity: 1, duration: 0.2 }, 48.3);
+      tl.to("#panR", { opacity: 1, duration: 0.3 }, 48.82);
+      tl.to("#xOk", { opacity: 1, duration: 0.2 }, 49.0);
+      hide("#cVS", 49.45);
+
+      // ---- staircase: bimbing → tunjuk → terangkan → faham ----
+      show("#cST", 49.52, { y: 0 });
+      [["#s1", 49.68], ["#s2", 50.70], ["#s3", 51.68]].forEach(([s, t]) => {
+        tl.set(s, { scaleY: 0 }, 0);
+        tl.to(s, { scaleY: 1, duration: 0.35, ease: "back.out(1.6)" }, t);
+      });
+      tl.set("#s4", { scale: 0.6 }, 0);
+      tl.to("#s4", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 54.08);
+      hide("#cST", 56.1); hide("#chip1", 56.1);
+
+      // ---- POINT 2 ----
+      show("#chip2", 56.36, { x: -40, y: 0 });
+      show("#cBR", 59.1);
+      [["#i1", 61.52], ["#i2", 64.04], ["#i3", 64.92]].forEach(([s, t]) => { tl.set(s, { opacity: 0, x: -20 }, 0); tl.to(s, { opacity: 1, x: 0, duration: 0.3 }, t); });
+      const bridgeLen = Math.ceil(document.getElementById("bridge").getTotalLength()) + 20;
+      tl.set("#bridge", { strokeDasharray: bridgeLen, strokeDashoffset: bridgeLen }, 0);
+      tl.to("#bridge", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 71.9);  // "kaitkan"
+      tl.set("#nowT", { opacity: 0 }, 0);
+      tl.to("#nowT", { opacity: 1, duration: 0.3 }, 73.14);
+      hide("#cBR", 76.5); hide("#chip2", 76.5);
+
+      // ---- bag: ibadah, ilmu, pengajaran → bawa balik ----
+      show("#cBG", 76.84);
+      [["#b1", 77.74], ["#b2", 79.30], ["#b3", 80.48]].forEach(([s, t], i) => {
+        tl.set(s, { y: -30 }, 0);
+        tl.to(s, { opacity: 1, y: 0, duration: 0.25 }, t);
+        tl.to(s, { y: 150, x: 270 - [30, 270, 510][i], scale: 0.5, opacity: 0, duration: 0.45, ease: "power2.in" }, t + 0.45);
+      });
+      tl.set("#bag", { y: 0 }, 0);
+      tl.to("#bag", { y: -40, duration: 0.4, ease: "power2.out" }, 82.0);                    // "bawa balik"
+      hide("#cBG", 82.75);
+
+      // ---- CTA card built from the spoken invitation ----
+      show("#cta", 83.58);
+      [["#c1", 85.66], ["#c2", 88.58], ["#c3", 92.06], ["#c4", 95.80]].forEach(([s, t]) => { tl.set(s, { opacity: 0 }, 0); tl.to(s, { opacity: 1, duration: 0.3 }, t); });
+      hide("#cta", 97.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

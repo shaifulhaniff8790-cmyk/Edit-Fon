@@ -1,0 +1,5 @@
+node_modules/
+*.mp4
+*.mov
+.hyperframes/
+hf/umrah-explainer/snaps/

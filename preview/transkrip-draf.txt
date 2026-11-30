@@ -1,0 +1,64 @@
+[  0.00-  5.02] (lp -0.29) Beskan kalau pergi umrah, setiap ibadah kita ada mutawif yang bimbing.
+   W: Beskan@0.00? kalau@0.78 pergi@1.06 umrah,@1.32 setiap@2.08 ibadah@2.62 kita@3.04 ada@3.32 mutawif@3.82 yang@4.44 bimbing.@4.62
+[  5.34-  8.84] (lp -0.29) Bukan sekali, bukan dua kali, tapi tiga kali.
+   W: Bukan@5.34 sekali,@5.62 bukan@6.42 dua@6.68 kali,@6.98 tapi@7.48 tiga@7.86 kali.@8.44
+[  9.20- 15.50] (lp -0.29) Ya, totala pampuan. Insya Allah dia travel akan mengadakan perjalanan umrah bersama saya
+   W: Ya,@9.20 totala@9.68? pampuan.@10.00 Insya@10.64 Allah@11.02? dia@11.32 travel@11.78 akan@12.28 mengadakan@12.84 perjalanan@13.40 umrah@14.28 bersama@14.66 saya@15.14
+[ 15.50- 20.12] (lp -0.29) mutawif Shaiful pada 4 Januari 2027 nanti.
+   W: mutawif@15.50 Shaiful@16.52 pada@17.10 4@17.60 Januari@18.06 2027@18.64 nanti.@19.66
+[ 20.38- 23.02] (lp -0.29) Okey, apa yang menarik tentang dia travel?
+   W: Okey,@20.38 apa@21.02 yang@21.26 menarik@21.50 tentang@21.90 dia@22.20 travel?@22.56
+[ 23.42- 28.94] (lp -0.29) Satu perkara yang saya nak kongsikan, dia travel menyediakan tiga kali bimbingan umrah
+   W: Satu@23.42 perkara@23.62 yang@24.02 saya@24.48 nak@24.74 kongsikan,@24.90 dia@25.92 travel@26.06 menyediakan@26.46 tiga@27.24 kali@27.68 bimbingan@28.06 umrah@28.58
+[ 28.94- 31.24] (lp -0.23) bersama Motawif. Maksudnya apa?
+   W: bersama@28.94 Motawif.@29.72 Maksudnya@30.48 apa?@31.02
+[ 31.56- 33.62] (lp -0.23) sepanjang berada di Tanah Suci nanti
+   W: sepanjang@31.56 berada@32.06 di@32.54 Tanah@32.80 Suci@33.00 nanti@33.24
+[ 33.62- 36.14] (lp -0.23) saya akan bimbing ton tona perempuan
+   W: saya@33.62 akan@34.22 bimbing@34.58 ton@35.12? tona@35.36? perempuan@35.68
+[ 36.14- 39.26] (lp -0.23) untuk melaksanakan umrah sebanyak 3 kali.
+   W: untuk@36.14 melaksanakan@36.58 umrah@37.42 sebanyak@37.84 3@38.36 kali.@38.88
+[ 39.58- 43.26] (lp -0.23) Bagi kami, ini memang antara tanggungjawab Motawif.
+   W: Bagi@39.58 kami,@39.92 ini@40.56 memang@40.94 antara@41.32 tanggungjawab@42.02 Motawif.@42.68
+[ 43.42- 46.00] (lp -0.23) Bukan sekadar bawa jemaah ke Tanah Suci
+   W: Bukan@43.42 sekadar@43.82 bawa@44.36 jemaah@44.66 ke@45.24 Tanah@45.38 Suci@45.64
+[ 46.00- 49.14] (lp -0.23) kemudian biarkan jemaah buat ibadah sendiri.
+   W: kemudian@46.00 biarkan@46.74 jemaah@47.42 buat@48.06 ibadah@48.32 sendiri.@48.82
+[ 49.52- 52.42] (lp -0.23) Kita bimbing, kita tunjuk, kita terangkan
+   W: Kita@49.52 bimbing,@49.68 kita@50.54 tunjuk,@50.70 kita@51.58 terangkan@51.68
+[ 52.42- 54.56] (lp -0.23) supaya jemaah lebih faham
+   W: supaya@52.42 jemaah@53.04 lebih@53.66 faham@54.08
+[ 54.56- 56.36] (lp -0.23) setiap ibadah yang dilakukan.
+   W: setiap@54.56 ibadah@55.26 yang@55.72 dilakukan.@55.88
+[ 56.36- 61.06] (lp -0.31) Bap-sirah pula, insyaAllah kita akan kongsi kesah perjalanan
+   W: Bap@56.36 -sirah@56.98 pula,@57.36 insyaAllah@57.84 kita@58.36 akan@58.82 kongsi@59.10 kesah@59.52 perjalanan@60.30
+[ 61.06- 63.52] (lp -0.31) Hidup Rasulullah S.A.K.
+   W: Hidup@61.06 Rasulullah@61.52 S@62.38? .A@62.52 .K.@63.08
+[ 63.70- 66.86] (lp -0.31) Kesah para sahabat, peristiwa penting dalam sejarah Islam
+   W: Kesah@63.70 para@63.86? sahabat,@64.04 peristiwa@64.92 penting@65.40 dalam@65.80 sejarah@66.02 Islam@66.48
+[ 66.86- 69.96] (lp -0.31) Bukan sekadar cerita sejarah semata-mata
+   W: Bukan@66.86 sekadar@67.58 cerita@68.26 sejarah@68.68 semata@69.30 -mata@69.64
+[ 69.96- 74.64] (lp -0.31) Tetapi kita cuba kehaidkan dengan kehidupan kita hari ini
+   W: Tetapi@69.96 kita@70.80? cuba@71.34 kehaidkan@71.90 dengan@72.78 kehidupan@73.14 kita@73.88 hari@74.08 ini@74.38
+[ 74.64- 76.44] (lp -0.31) Barulah menarik, betul tak?
+   W: Barulah@74.64 menarik,@75.50 betul@76.02 tak?@76.26
+[ 76.84- 80.48] (lp -0.31) Pergi umrah, ibadah kita dapat, elmu kita bertambah
+   W: Pergi@76.84 umrah,@77.06 ibadah@77.74 kita@78.28 dapat,@78.48 elmu@79.30 kita@79.58 bertambah@79.82
+[ 80.48- 82.86] (lp -0.31) Pengajaran pun kita bawa balik
+   W: Pengajaran@80.48 pun@81.22 kita@81.50 bawa@82.00 balik@82.38
+[ 82.86- 85.66] (lp -0.46) Jadi, siapa yang nak ikut saya ke Tanah Suci
+   W: Jadi,@82.86 siapa@83.58 yang@83.96 nak@84.16 ikut@84.32 saya@84.66 ke@84.86 Tanah@85.06 Suci@85.38
+[ 85.66- 88.58] (lp -0.46) 4.15 Januari 2027
+   W: 4@85.66? .15@86.32? Januari@87.00 2027@87.70
+[ 88.58- 92.06] (lp -0.46) Pakis Superjimat 10 Hari Lapan Malam
+   W: Pakis@88.58? Superjimat@89.48 10@90.28 Hari@90.80 Lapan@91.12 Malam@91.58
+[ 92.06- 92.96] (lp -0.46) E-Asia
+   W: E@92.06? -Asia@92.42
+[ 92.96- 95.80] (lp -0.46) Jum, kita sama-sama ke Tanah Suci bersama
+   W: Jum,@92.96 kita@93.68 sama@93.92 -sama@94.18 ke@94.50 Tanah@94.68 Suci@95.00 bersama@95.30
+[ 95.80- 96.94] (lp -0.46) Dia Traveller
+   W: Dia@95.80? Traveller@96.34?
+[ 96.94- 98.78] (lp -0.46) Wallahualam, jangan lupa komen amin
+   W: Wallahualam,@96.94? jangan@97.80 lupa@97.92 komen@98.14 amin@98.38
+[ 98.78-101.36] (lp -0.46) Sih video ini dan sebar-sebarkan
+   W: Sih@98.78? video@99.28 ini@99.48 dan@99.78 sebar@100.08 -sebarkan@100.72
